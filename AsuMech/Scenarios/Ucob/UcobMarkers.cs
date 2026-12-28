@@ -14,6 +14,8 @@ public sealed class UcobMarkers
 {
     public static readonly UcobMarkers Aether = new(AetherWaymarks, mirrored: false);
     public static readonly UcobMarkers Elemental = new(ElementalWaymarks, mirrored: true);
+    // Same inverted-triangle neurolinks as Elemental; A/B/C sit on the JP clock spots.
+    public static readonly UcobMarkers Jp = new(JpWaymarks, mirrored: true);
 
     private static readonly Vector2 MirrorAxis = new(MathF.Sin(MathF.PI * 5f / 6f), -MathF.Cos(MathF.PI * 5f / 6f));
 

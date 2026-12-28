@@ -6,6 +6,7 @@ namespace AsuMech.Scenarios.Ucob.P3Heavensfall;
 public sealed class UcobP3HeavensfallTuuflessAi : UcobP3HeavensfallAi, IUcobStrat
 {
     public override string Name => "Tuufless (Elemental)";
+    public override string? Group => "Elemental";
     public UcobMarkers Markers => UcobMarkers.Elemental;
 
     private static readonly PartyRole[] ClockwiseFromNaelIncludingIt = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];

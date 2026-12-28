@@ -7,10 +7,11 @@ using static AsuMech.Core.Game.Party.PartyRole;
 
 namespace AsuMech.Scenarios.Ucob.P2Nael;
 
-public sealed class UcobP2NaelTuuflessAi : UcobP2NaelAi, IUcobStrat
+public class UcobP2NaelTuuflessAi : UcobP2NaelAi, IUcobStrat
 {
     public override string Name => "Tuufless (Elemental)";
-    public UcobMarkers Markers => UcobMarkers.Elemental;
+    public override string? Group => "Elemental";
+    public virtual UcobMarkers Markers => UcobMarkers.Elemental;
 
     private static readonly Vector2 NaelCentredFacingNorth = new(0f, -3.1f);
 

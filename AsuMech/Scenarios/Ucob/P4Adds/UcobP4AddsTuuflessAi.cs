@@ -12,10 +12,11 @@ using Scenario = AsuMech.Scenarios.Ucob.P4Adds.UcobP4AddsScenario;
 
 namespace AsuMech.Scenarios.Ucob.P4Adds;
 
-public sealed class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
+public class UcobP4AddsTuuflessAi : IScenarioAi<State>, IUcobStrat
 {
-    public string Name => "Tuufless (Elemental)";
-    public UcobMarkers Markers => UcobMarkers.Elemental;
+    public virtual string Name => "Tuufless (Elemental)";
+    public virtual string Group => "Elemental";
+    public virtual UcobMarkers Markers => UcobMarkers.Elemental;
 
     public static readonly Vector2 TopLeftNeurolink = UcobMarkers.Elemental.Place(AddsNeurolinks.North);
     public static readonly Vector2 TopRightNeurolink = UcobMarkers.Elemental.Place(AddsNeurolinks.West);

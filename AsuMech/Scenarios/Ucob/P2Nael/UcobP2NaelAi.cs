@@ -15,6 +15,7 @@ namespace AsuMech.Scenarios.Ucob.P2Nael;
 public class UcobP2NaelAi : IScenarioAi<UcobP2NaelState>
 {
     public virtual string Name => "Stack north of Nael, rotate clockwise, fire in-out-in-in";
+    public virtual string? Group => "NA";
 
     private static readonly Dictionary<PartyRole, float> SpreadDegrees = new()
     {

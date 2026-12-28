@@ -11,11 +11,12 @@ using Scenario = AsuMech.Scenarios.Ucob.P3SeventhUmbralEra.UcobP3SeventhUmbralEr
 
 namespace AsuMech.Scenarios.Ucob.P3SeventhUmbralEra;
 
-public sealed class UcobP3SeventhUmbralEraAi(bool tuufless = false) : IScenarioAi<UcobMarkers>, IUcobStrat
+public sealed class UcobP3SeventhUmbralEraAi(bool tuufless = false, bool jp = false) : IScenarioAi<UcobMarkers>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Stack on marker 3 for the knockback";
+    public string Name => jp ? UcobJp.StratName : tuufless ? "Tuufless (Elemental)" : "Stack on marker 3 for the knockback";
+    public string Group => jp ? UcobJp.Group : tuufless ? "Elemental" : "NA";
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public UcobMarkers Markers => jp ? UcobMarkers.Jp : tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Roles = Enum.GetValues<PartyRole>();
 

@@ -6,6 +6,7 @@ namespace AsuMech.Scenarios.Ucob.P5GoldenBahamut;
 public sealed class UcobP5GoldenBahamutTuuflessAi : UcobP5GoldenBahamutAi, IUcobStrat
 {
     public override string Name => "Tuufless (Elemental)";
+    public override string? Group => "Elemental";
     public UcobMarkers Markers => UcobMarkers.Elemental;
 
     public static readonly Vector2 FirstAkhMornOnTheBottomNeurolink = UcobP4AddsTuuflessAi.BottomNeurolink;

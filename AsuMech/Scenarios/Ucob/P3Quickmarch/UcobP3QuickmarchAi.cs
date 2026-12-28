@@ -13,6 +13,7 @@ namespace AsuMech.Scenarios.Ucob.P3Quickmarch;
 public sealed class UcobP3QuickmarchAi(bool tuufless = false) : IScenarioAi<UcobP3QuickmarchState>, IUcobStrat
 {
     public string Name => tuufless ? "Tuufless (Elemental)" : "Uptime: light parties beside the dives, healers and a DPS bait Earth Shakers";
+    public string Group => tuufless ? "Elemental" : "NA";
 
     public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 

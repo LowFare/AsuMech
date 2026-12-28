@@ -11,11 +11,12 @@ using State = AsuMech.Scenarios.Ucob.P3Blackfire.UcobP3BlackfireState;
 
 namespace AsuMech.Scenarios.Ucob.P3Blackfire;
 
-public sealed class UcobP3BlackfireAi(bool tuufless = false) : IScenarioAi<UcobP3BlackfireState>, IUcobStrat
+public class UcobP3BlackfireAi(bool tuufless = false) : IScenarioAi<UcobP3BlackfireState>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Party toward Nael, DPS counterclockwise, supports clockwise";
+    public virtual string Name => tuufless ? "Tuufless (Elemental)" : "Party toward Nael, DPS counterclockwise, supports clockwise";
+    public virtual string Group => tuufless ? "Elemental" : "NA";
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public virtual UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Roles = Enum.GetValues<PartyRole>();
 

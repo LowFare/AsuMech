@@ -10,11 +10,12 @@ using Scenario = AsuMech.Scenarios.Ucob.P3Fellruin.UcobP3FellruinScenario;
 
 namespace AsuMech.Scenarios.Ucob.P3Fellruin;
 
-public sealed class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3FellruinState>, IUcobStrat
+public class UcobP3FellruinAi(bool tuufless = false) : IScenarioAi<UcobP3FellruinState>, IUcobStrat
 {
-    public string Name => tuufless ? "Tuufless (Elemental)" : "Tanks take the tethers to their own neurolinks, party in the one opposite Bahamut";
+    public virtual string Name => tuufless ? "Tuufless (Elemental)" : "Tanks take the tethers to their own neurolinks, party in the one opposite Bahamut";
+    public virtual string Group => tuufless ? "Elemental" : "NA";
 
-    public UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
+    public virtual UcobMarkers Markers => tuufless ? UcobMarkers.Elemental : UcobMarkers.Aether;
 
     private static readonly PartyRole[] Party = [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
     private const float TankStepTowardBahamut = 4.5f;

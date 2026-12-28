@@ -7,6 +7,7 @@ public sealed class UcobP3GrandOctetTuuflessAi(bool tankLimitBreak) : UcobP3Gran
     public override string Name => UsesTankLimitBreak
         ? "Tuufless (Elemental): tank LB3"
         : "Tuufless (Elemental): no LB3, Megaflares stack on Twintania's right";
+    public override string? Group => "Elemental";
 
     public UcobMarkers Markers => UcobMarkers.Elemental;
 

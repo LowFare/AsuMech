@@ -23,7 +23,7 @@ public sealed class UcobP5GoldenBahamutScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P5;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5GoldenBahamutAi(), new UcobP5GoldenBahamutTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP5GoldenBahamutAi(), new UcobP5GoldenBahamutTuuflessAi(), new UcobP5GoldenBahamutJpAi()];
 
     private readonly UcobP5GoldenBahamutSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();
