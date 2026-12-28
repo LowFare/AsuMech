@@ -21,7 +21,7 @@ public sealed class UwuP1GarudaScenario : IMultiplayerReplayable
     public IPhase Phase => UwuZone.Garuda;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP1GarudaAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP1GarudaAi(), new UwuP1GarudaJpAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
 

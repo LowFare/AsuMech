@@ -11,7 +11,7 @@ namespace AsuMech.Scenarios.Uwu.P2Ifrit;
 
 public sealed class UwuP2IfritAi : IScenarioAi<UwuP2IfritState>
 {
-    public string Name => "Zeal / The Balance";
+    public string Name => "Zeal / The Balance"; public string Group => "NA";
 
     private const float RunSpeed = 6f;
     private const float LaneMargin = 1.2f;
