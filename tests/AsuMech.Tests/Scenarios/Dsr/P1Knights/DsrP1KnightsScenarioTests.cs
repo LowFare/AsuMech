@@ -42,6 +42,7 @@ public class DsrP1KnightsScenarioTests
     [TestCase(0, MainTank)]
     [TestCase(1, OffTank)]
     [TestCase(2, MainTank)]
+    [TestCase(3, MainTank)]
     public void ExecutionFallsOnTheTankNotOnTheShieldBash(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank)
         => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
             .WithMitigationChecks()
@@ -52,6 +53,7 @@ public class DsrP1KnightsScenarioTests
     [TestCase(0, MainTank, OffTank)]
     [TestCase(1, OffTank, MainTank)]
     [TestCase(2, MainTank, OffTank)]
+    [TestCase(3, MainTank, OffTank)]
     public void AdelphelsTankOwnsTheFirstHallowingInterrupt(int strat, AsuMech.Core.Game.Party.PartyRole adelphelTank, AsuMech.Core.Game.Party.PartyRole grinnauxTank)
         => NegativeRun.Negative<DsrP1KnightsScenario>(adelphelTank, strat)
             .FreezeAt(66f)

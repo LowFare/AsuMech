@@ -261,4 +261,5 @@ public sealed class DsrP4EyesAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<Ds
 
     private static Vector2?[] Stacked(Vector2 centre) =>
         Enumerable.Range(0, 8).Select(i => (Vector2?)(centre + new Vector2(0.5f * (i % 3 - 1), 0.5f * (i / 3 - 1)))).ToArray();
+    public string Group => strat switch { DsrStrat.Oce => "OCE", DsrStrat.Lpdu => "EU", _ => "NA" };
 }

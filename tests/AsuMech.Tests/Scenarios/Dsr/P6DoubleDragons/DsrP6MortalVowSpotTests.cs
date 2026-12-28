@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using AsuMech.Core.Game.Party;
 using AsuMech.Scenarios;
+using AsuMech.Scenarios.Dsr;
 using AsuMech.Scenarios.Dsr.P6DoubleDragons;
 using static AsuMech.Core.Game.Party.PartyRole;
 using static AsuMech.Scenarios.Dsr.DsrConstants;
@@ -16,9 +17,10 @@ public class DsrP6MortalVowSpotTests
     private const string Na = "NA PF (Light vs Dark)";
     private const string Lpdu = "LPDU (Light vs Dark)";
     private const string Oce = "OCE (MUR)";
+    private const string Jp = DsrJp.Name;
 
     [Test]
-    public void OnlyTheDpsSpreadForTheFirstVow([Values(Na, Lpdu, Oce)] string strat, [Values(1, 2, 3)] int seed)
+    public void OnlyTheDpsSpreadForTheFirstVow([Values(Na, Lpdu, Oce, Jp)] string strat, [Values(1, 2, 3)] int seed)
     {
         var at = Positions(typeof(DsrP6DoubleDragonsScenario), DsrP6DoubleDragonsScenario.VowApplied - 0.2f, strat, seed);
         Assert.Multiple(() =>
@@ -31,14 +33,14 @@ public class DsrP6MortalVowSpotTests
     }
 
     [Test]
-    public void TheLastPassStaysNorthAndTheRestRunToTheMiddle([Values(Na, Lpdu, Oce)] string strat, [Values(1, 2, 3)] int seed)
+    public void TheLastPassStaysNorthAndTheRestRunToTheMiddle([Values(Na, Lpdu, Oce, Jp)] string strat, [Values(1, 2, 3)] int seed)
     {
         var at = Positions(typeof(DsrP6CauterizeScenario), DsrP6DoubleDragonsScenario.VowPasses[3] - 0.2f, strat, seed);
         var north = PerRole.All.Where(r => at[r].Z < -16f).ToList();
         Assert.Multiple(() =>
         {
             Assert.That(north, Has.Count.EqualTo(2));
-            Assert.That(north, Does.Contain(strat == Oce ? PhysRangedDps : CasterDps));
+            Assert.That(north, Does.Contain(strat is Oce or Jp ? PhysRangedDps : CasterDps));
             foreach (var role in PerRole.All.Except(north)) Assert.That(at[role].Length(), Is.LessThan(7f), $"{role}");
         });
     }

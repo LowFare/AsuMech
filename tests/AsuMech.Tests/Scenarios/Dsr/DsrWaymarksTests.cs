@@ -42,6 +42,24 @@ public class DsrWaymarksTests
     }
 
     [Test]
+    public void EveryJpStratPutsDownTheJpLayouts()
+    {
+        AsuMech.Scenarios.IScenario[] phases =
+        [
+            new AsuMech.Scenarios.Dsr.P1Knights.DsrP1KnightsScenario(), new AsuMech.Scenarios.Dsr.P2Thordan.DsrP2ThordanScenario(),
+            new DsrP3NidhoggScenario(), new AsuMech.Scenarios.Dsr.P4Eyes.DsrP4EyesScenario(), new AsuMech.Scenarios.Dsr.P5Wrath.DsrP5WrathScenario(),
+            new AsuMech.Scenarios.Dsr.P5Death.DsrP5DeathScenario(), new AsuMech.Scenarios.Dsr.P6DoubleDragons.DsrP6DoubleDragonsScenario(),
+            new AsuMech.Scenarios.Dsr.P7DragonKing.DsrP7DragonKingScenario(),
+        ];
+        foreach (var phase in phases)
+        {
+            var jp = phase.AiStrats.Select((s, i) => (s, i)).Single(p => p.s.Group == "JP").i;
+            Assert.That(DsrWaymarks.Of(phase.AiStrats, jp), Is.SameAs(DsrWaymarks.Jp), phase.Name);
+        }
+        Assert.That(DsrWaymarks.Jp.Knights, Is.EqualTo(DsrConstants.JpP1Waymarks));
+    }
+
+    [Test]
     public void LpduWallWaymarksSitOnTheWall()
     {
         foreach (var mark in DsrConstants.LpduWaymarks)

@@ -235,4 +235,5 @@ public sealed class DsrP5WrathAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi<D
         Enumerable.Range(0, 8).Select(i => (Vector2?)(centre + new Vector2(0.5f * (i % 3 - 1), 0.5f * (i / 3 - 1)))).ToArray();
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
+    public string Group => strat switch { DsrStrat.Oce => "OCE", DsrStrat.Lpdu => "EU", _ => "NA" };
 }

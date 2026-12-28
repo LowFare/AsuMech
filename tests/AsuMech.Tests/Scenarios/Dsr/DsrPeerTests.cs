@@ -21,7 +21,7 @@ public class DsrPeerTests
         [o => o.Practice = DsrP2Practice.Meteors, o => o.MainTankKnight = KnightSide.Left, o => o.MainTankKnight = KnightSide.Right];
 
     [Test]
-    public void BotPeersPlayTheMeteorsDrillAndEitherKnight([Range(0, 2)] int setting, [Range(0, 2)] int strat)
+    public void BotPeersPlayTheMeteorsDrillAndEitherKnight([Range(0, 2)] int setting, [Range(0, 3)] int strat)
     {
         var peers = Enum.GetValues<PartyRole>().Where(r => r != Host.Role).Select(r => new PlayerSeat(r)).ToList();
         var run = MultiplayerRun.Play(typeof(DsrP2ThordanScenario), strat, 1, Host, peers,

@@ -395,4 +395,5 @@ public sealed class DsrP6DoubleDragonsAi(DsrP6DoubleDragonsAi.Layout layout = Ds
         }
         return spots;
     }
+    public string Group => layout switch { Layout.Oce => "OCE", Layout.Lpdu => "EU", _ => "NA" };
 }

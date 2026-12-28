@@ -26,7 +26,7 @@ public sealed class DsrP7DragonKingScenario : IMultiplayerReplayable
     public IPhase Phase => DsrZone.DragonKing;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(DsrStrat.Oce), new DsrP7DragonKingAi(DsrStrat.Lpdu)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new DsrP7DragonKingAi(), new DsrP7DragonKingAi(DsrStrat.Oce), new DsrP7DragonKingAi(DsrStrat.Lpdu), new DsrP7DragonKingJpAi()];
 
     private readonly DsrP7DragonKingSettingsWindow settingsWindow = new();
     public object SettingsOverrides => settingsWindow.Overrides;

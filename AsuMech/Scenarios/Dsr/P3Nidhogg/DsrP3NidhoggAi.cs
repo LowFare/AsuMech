@@ -422,4 +422,5 @@ public sealed class DsrP3NidhoggAi(DsrP3NidhoggAi.Layout layout = DsrP3NidhoggAi
         Enumerable.Range(0, 8).Select(i => (Vector2?)(centre + new Vector2(0.5f * (i % 3 - 1), 0.5f * (i / 3 - 1)))).ToArray();
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
+    public string Group => layout switch { Layout.Oce => "OCE", Layout.Lpdu => "EU", _ => "NA" };
 }

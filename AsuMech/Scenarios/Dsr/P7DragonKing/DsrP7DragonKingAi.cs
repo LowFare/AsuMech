@@ -199,4 +199,5 @@ public sealed class DsrP7DragonKingAi(DsrStrat strat = DsrStrat.Naur) : IScenari
         }
         return spots;
     }
+    public string Group => strat switch { DsrStrat.Oce => "OCE", DsrStrat.Lpdu => "EU", _ => "NA" };
 }

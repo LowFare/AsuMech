@@ -495,4 +495,5 @@ public sealed class DsrP2ThordanAi(DsrStrat strat = DsrStrat.Naur) : IScenarioAi
     }
 
     private static Vector2 Flat(Vector3 p) => new(p.X, p.Z);
+    public string Group => strat switch { DsrStrat.Oce => "OCE", DsrStrat.Lpdu => "EU", _ => "NA" };
 }

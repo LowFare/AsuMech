@@ -15,9 +15,10 @@ public class DsrWholePhaseTests
     [TestCase(0)]
     [TestCase(1)]
     [TestCase(2)]
-    public void DeathOfTheHeavensFollowsWrathAsInTheFight(int seed)
+    [TestCase(3)]
+    public void DeathOfTheHeavensFollowsWrathAsInTheFight(int strat)
     {
-        var trace = Execute(typeof(DsrP5DeathScenario), seed);
+        var trace = Execute(typeof(DsrP5DeathScenario), seed: 0, strat: strat);
         Assert.That(trace.Run.Passed, trace.Run.ToString());
         var lastMight = trace.Last("Wrath of the Heavens", Ability(ActionId.AscalonsMight));
         Assert.That(trace.First("Death of the Heavens", Cast(ActionId.DeathOfTheHeavens)) - lastMight, Is.EqualTo(7.08f).Within(Tolerance));
@@ -26,9 +27,10 @@ public class DsrWholePhaseTests
     [TestCase(0)]
     [TestCase(1)]
     [TestCase(2)]
-    public void TheSecondAkhAfahFollowsTheSecondVowPassAsInTheFight(int seed)
+    [TestCase(3)]
+    public void TheSecondAkhAfahFollowsTheSecondVowPassAsInTheFight(int strat)
     {
-        var trace = Execute(typeof(DsrP6CauterizeScenario), seed);
+        var trace = Execute(typeof(DsrP6CauterizeScenario), seed: 0, strat: strat);
         Assert.That(trace.Run.Passed, trace.Run.ToString());
         var vowPass = trace.Last("Wyrmsbreath to Wroth Flames", Ability(ActionId.MortalVowPass));
         Assert.That(trace.First("Hallowed Wings 2 to Cauterize", Cast(ActionId.AkhAfahNidhogg)) - vowPass, Is.EqualTo(4.28f).Within(Tolerance));

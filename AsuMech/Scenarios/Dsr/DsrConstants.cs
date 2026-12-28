@@ -78,6 +78,31 @@ public class DsrConstants
         new(WaymarkSlot.Four, new Vector3(-13.501f, 0f, -13.179f)),
     ];
 
+    // West A/1/2 and east C/4/3, north to south; B and D sit south for the second Hyperdimensional Slash.
+    public static IReadOnlyList<Waymark> JpP1Waymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(-6.7f, 0f, -4.2f)),
+        new(WaymarkSlot.One, new Vector3(-7.4f, 0f, 0f)),
+        new(WaymarkSlot.Two, new Vector3(-6.7f, 0f, 4.2f)),
+        new(WaymarkSlot.C, new Vector3(6.7f, 0f, -4.2f)),
+        new(WaymarkSlot.Four, new Vector3(7.4f, 0f, 0f)),
+        new(WaymarkSlot.Three, new Vector3(6.7f, 0f, 4.2f)),
+        new(WaymarkSlot.B, new Vector3(-3.2f, 0f, 7.1f)),
+        new(WaymarkSlot.D, new Vector3(3.2f, 0f, 7.1f)),
+    ];
+
+    public static IReadOnlyList<Waymark> JpWaymarks =>
+    [
+        new(WaymarkSlot.A, new Vector3(0f, 0f, -19.5f)),
+        new(WaymarkSlot.B, new Vector3(19.5f, 0f, 0f)),
+        new(WaymarkSlot.C, new Vector3(0f, 0f, 19.5f)),
+        new(WaymarkSlot.D, new Vector3(-19.5f, 0f, 0f)),
+        new(WaymarkSlot.One, new Vector3(13.79f, 0f, -13.79f)),
+        new(WaymarkSlot.Two, new Vector3(13.79f, 0f, 13.79f)),
+        new(WaymarkSlot.Three, new Vector3(-13.79f, 0f, 13.79f)),
+        new(WaymarkSlot.Four, new Vector3(-13.79f, 0f, -13.79f)),
+    ];
+
     // Compass degrees: 0 = north (-Z), 90 = east (+X).
     public static Vector3 AtBearing(float bearingDegrees, float radius)
     {
