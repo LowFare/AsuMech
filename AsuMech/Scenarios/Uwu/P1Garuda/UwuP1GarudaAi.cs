@@ -10,7 +10,7 @@ namespace AsuMech.Scenarios.Uwu.P1Garuda;
 
 public sealed class UwuP1GarudaAi : IScenarioAi<UwuP1GarudaState>
 {
-    public string Name => "Zeal / The Balance";
+    public string Name => "Zeal / The Balance"; public string Group => "NA";
 
     private const float RingRadius = 9.8f;
     private const float InterceptAheadOfStack = 2.2f;

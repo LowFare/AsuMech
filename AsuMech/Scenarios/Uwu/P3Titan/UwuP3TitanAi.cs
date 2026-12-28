@@ -12,7 +12,7 @@ namespace AsuMech.Scenarios.Uwu.P3Titan;
 
 public sealed class UwuP3TitanAi : IScenarioAi<UwuP3TitanState>
 {
-    public string Name => "Zeal / The Balance";
+    public string Name => "Zeal / The Balance"; string IScenarioAi.Group => "NA";
 
     private const float RunSpeed = 6f;
     private const float FastestRun = 6.5f;

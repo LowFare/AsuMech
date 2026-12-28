@@ -19,7 +19,7 @@ public sealed class UltimateAnnihilationScenario : IMultiplayerReplayable
     public string Name => "Ultimate Annihilation";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimateAnnihilationAi(), new UltimateAnnihilationJpAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public bool HasPerPlayerSettings => true;
@@ -484,8 +484,10 @@ public sealed class UltimateAnnihilationScenario : IMultiplayerReplayable
         orb.PoppedAt = now;
         state.UnpoppedOrbs--;
         PlayEffect(orb.Enemy, ActionId.Aetheroplasm, 1.1f);
-        foreach (var hit in party.Find.InsideActionAoe(ActionId.Aetheroplasm, orb.Enemy.Placement()))
-            damage.ApplyDamage(hit, AetheroplasmDamage, ActionId.Aetheroplasm, "only tanks should pop the orbs", !IsTank(hit));
+        var hits = party.Find.InsideActionAoe(ActionId.Aetheroplasm, orb.Enemy.Placement()).ToList();
+        var soaked = hits.Any(IsTank);
+        foreach (var hit in hits)
+            damage.ApplyDamage(hit, AetheroplasmDamage, ActionId.Aetheroplasm, "only tanks should pop the orbs", !IsTank(hit) && !soaked);
     }
 
     private void BurstUnpoppedOrb(Orb orb, float now)

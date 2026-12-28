@@ -25,7 +25,7 @@ public class UwuP3TitanScenario : IMultiplayerReplayable
     public IPhase Phase => UwuZone.Titan;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP3TitanAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP3TitanAi(), new UwuP3TitanJpAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public bool HasPerPlayerSettings => true;

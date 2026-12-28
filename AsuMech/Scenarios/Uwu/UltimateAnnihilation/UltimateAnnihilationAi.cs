@@ -11,7 +11,7 @@ namespace AsuMech.Scenarios.Uwu.UltimateAnnihilation;
 
 public class UltimateAnnihilationAi : IScenarioAi<UltimateAnnihilationState>
 {
-    public string Name => "NAUR";
+    public string Name => "NAUR"; string IScenarioAi.Group => "NA";
 
     private const float RunSpeed = 6.5f;
     private const float PlanSpeed = 6f;

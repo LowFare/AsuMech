@@ -6,7 +6,7 @@ namespace AsuMech.Scenarios.Uwu.PrimalRoulette;
 
 public sealed class PrimalRouletteAi : IScenarioAi<PrimalRouletteState>
 {
-    public string Name => "NAUR (party right)";
+    public string Name => "NAUR (party right)"; public string Group => "NA";
 
     private const float WickedWheelEdge = 10.5f;
     private const float InsideTheTornado = 3.5f;

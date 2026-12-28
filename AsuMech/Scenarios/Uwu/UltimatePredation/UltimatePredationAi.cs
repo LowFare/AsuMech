@@ -12,7 +12,7 @@ namespace AsuMech.Scenarios.Uwu.UltimatePredation;
 
 public class UltimatePredationAi : IScenarioAi<UltimatePredationState>
 {
-    public string Name => "NAUR";
+    public string Name => "NAUR"; public string Group => "NA";
 
     private UltimatePredationState state = null!;
 

@@ -26,7 +26,7 @@ public sealed class UwuP2IfritScenario : IMultiplayerReplayable
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public IReadOnlyList<string> SettingsConflicts => settingsWindow.Overrides.Validate().Problems;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UwuP2IfritAi(), new UwuP2IfritJpAi()];
 
     private const int FlamingCrushMinStack = 5;
     private const float IncinerateHalfAngle = MathF.PI / 3f;

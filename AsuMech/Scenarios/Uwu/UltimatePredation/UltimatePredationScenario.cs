@@ -19,7 +19,7 @@ public class UltimatePredationScenario : IMultiplayerReplayable
     public string Name => "Ultimate Predation";
     public IPhase Phase => UwuZone.Ultima;
     public bool SupportsMultiplayer => true;
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UltimatePredationAi(), new UltimatePredationJpAi()];
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
     public float BgmSecondsAtStart => 67.9f;
@@ -56,7 +56,10 @@ public class UltimatePredationScenario : IMultiplayerReplayable
         // Unconditional, before the optional bot-run below -- a debug-bot peer needs these
         // resolved even when the host runs no bots itself (real players, selectedAi null).
         // Idempotent against AiStrats[idx].Run also calling into the same resolution below.
-        new UltimatePredationAi().ResolveSafeSpots(state);
+        if (selectedAi is { } chosen && chosen < AiStrats.Count && AiStrats[chosen] is UltimatePredationJpAi jp)
+            jp.ResolveSafeSpots(state);
+        else
+            new UltimatePredationAi().ResolveSafeSpots(state);
 
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<UltimatePredationState>)AiStrats[idx]).Run(state, world);
