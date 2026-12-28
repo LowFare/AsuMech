@@ -58,6 +58,25 @@ public class UcobConstants
         new(WaymarkSlot.Four,  new Vector3(      0f, 0f,   0.000f)),
     ];
 
+    // JP 新みんとっと: A north, B 2 o'clock, C 7 o'clock, 1/2/3 the inverted-triangle neurolinks.
+    public static IReadOnlyList<Waymark> JpWaymarks =>
+    [
+        new(WaymarkSlot.A,     OnRim(0f)),
+        new(WaymarkSlot.B,     OnRim(60f)),
+        new(WaymarkSlot.C,     OnRim(210f)),
+        new(WaymarkSlot.One,   new Vector3( -7.570f, 0f,  -4.380f)),
+        new(WaymarkSlot.Two,   new Vector3(  7.570f, 0f,  -4.380f)),
+        new(WaymarkSlot.Three, new Vector3(      0f, 0f,   8.750f)),
+        new(WaymarkSlot.Four,  new Vector3(      0f, 0f,   0.000f)),
+    ];
+
+    private static Vector3 OnRim(float degreesFromNorth)
+    {
+        const float radius = 20f;
+        var radians = degreesFromNorth * MathF.PI / 180f;
+        return new Vector3(radius * MathF.Sin(radians), 0f, -radius * MathF.Cos(radians));
+    }
+
     // The arena's SharedGroup EObjs (UcobZone), by the layout each binds to; the pieces are only
     // bound, never played.
     public class ArenaLayoutId

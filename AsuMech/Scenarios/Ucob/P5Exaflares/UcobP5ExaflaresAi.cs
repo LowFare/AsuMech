@@ -9,6 +9,7 @@ namespace AsuMech.Scenarios.Ucob.P5Exaflares;
 public sealed class UcobP5ExaflaresAi : IScenarioAi<UcobP5ExaflaresState>
 {
     public string Name => "Dodge";
+    public string Group => "NA";
 
     private const float BossHitbox = 4.2f;
     private static readonly float[] TankBearings = [-8f, 8f];

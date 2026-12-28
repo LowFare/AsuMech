@@ -15,6 +15,7 @@ namespace AsuMech.Scenarios.Ucob.P4Adds;
 public sealed class UcobP4AddsAi : IScenarioAi<UcobP4AddsState>
 {
     public string Name => "Bosses between 1 and 3, stacks in the middle";
+    public string Group => "NA";
 
     private static readonly Vector2 NewNorth = Vector2.Normalize(new Vector2(4f, -1.5f));
     private static readonly Vector2 NewEast = new(-NewNorth.Y, NewNorth.X);

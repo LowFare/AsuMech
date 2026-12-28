@@ -20,7 +20,7 @@ public sealed class UcobP3QuickmarchScenario : IMultiplayerReplayable
     public IPhase Phase => UcobZone.P3;
     public bool SupportsMultiplayer => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3QuickmarchAi(), new UcobP3QuickmarchAi(tuufless: true)];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP3QuickmarchAi(), new UcobP3QuickmarchAi(tuufless: true), new UcobP3QuickmarchJpAi()];
 
     private readonly UcobP3QuickmarchSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();

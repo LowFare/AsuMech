@@ -14,24 +14,29 @@ namespace AsuMech.Scenarios.Ucob.P1Twintania;
 
 public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcobStrat
 {
-    public static UcobP1TwintaniaAi NeurolinksAt123 => new("Neurolinks at 1, 2 and 3, ranged baits Liquid Hell", UcobMarkers.Aether, [PhysRangedDps, CasterDps, MeleeDpsB], [ShieldHealer, RegenHealer], NeurolinksBaitPaths, dragsStraightToTheSecondMarker: false);
-    public static UcobP1TwintaniaAi Tuufless => new("Tuufless (Elemental)", UcobMarkers.Elemental, [PhysRangedDps, ShieldHealer], [PhysRangedDps, CasterDps], TuuflessBaitPaths, dragsStraightToTheSecondMarker: true);
+    public static UcobP1TwintaniaAi NeurolinksAt123 => new("Neurolinks at 1, 2 and 3, ranged baits Liquid Hell", "NA", UcobMarkers.Aether, [PhysRangedDps, CasterDps, MeleeDpsB], [ShieldHealer, RegenHealer], NeurolinksBaitPaths, dragsStraightToTheSecondMarker: false, jpHatches: false);
+    public static UcobP1TwintaniaAi Tuufless => new("Tuufless (Elemental)", "Elemental", UcobMarkers.Elemental, [PhysRangedDps, ShieldHealer], [PhysRangedDps, CasterDps], TuuflessBaitPaths, dragsStraightToTheSecondMarker: true, jpHatches: false);
+    public static UcobP1TwintaniaAi Jp => new(UcobJp.StratName, UcobJp.Group, UcobMarkers.Jp, [UcobJp.H2, UcobJp.D3, UcobJp.H1], [UcobJp.H1, UcobJp.D3], TuuflessBaitPaths, dragsStraightToTheSecondMarker: true, jpHatches: true);
 
     public string Name { get; }
+    public string Group { get; }
     public UcobMarkers Markers { get; }
     public bool DragsStraightToTheSecondMarker { get; }
     private readonly PartyRole[] baitOrder;
     private readonly PartyRole[] firstFireballSitOutOrder;
     private readonly Vector2[][] baitPaths;
+    private readonly bool jpHatches;
 
-    private UcobP1TwintaniaAi(string name, UcobMarkers markers, PartyRole[] baitOrder, PartyRole[] firstFireballSitOutOrder, Vector2[][] baitPaths, bool dragsStraightToTheSecondMarker)
+    private UcobP1TwintaniaAi(string name, string group, UcobMarkers markers, PartyRole[] baitOrder, PartyRole[] firstFireballSitOutOrder, Vector2[][] baitPaths, bool dragsStraightToTheSecondMarker, bool jpHatches)
     {
         Name = name;
+        Group = group;
         Markers = markers;
         DragsStraightToTheSecondMarker = dragsStraightToTheSecondMarker;
         this.baitOrder = baitOrder;
         this.firstFireballSitOutOrder = firstFireballSitOutOrder;
         this.baitPaths = baitPaths;
+        this.jpHatches = jpHatches;
     }
 
     private static readonly PartyRole[] NonTanks = [RegenHealer, ShieldHealer, MeleeDpsA, MeleeDpsB, PhysRangedDps, CasterDps];
@@ -168,18 +173,53 @@ public sealed class UcobP1TwintaniaAi : IScenarioAi<UcobP1TwintaniaState>, IUcob
     {
         var spots = new Vector2?[8];
         var targets = state.HatchTargets[set];
-        spots[(int)targets[0]] = State.NorthNeurolink;
-        if (targets.Count > 1) spots[(int)targets[1]] = State.WestNeurolink;
+        if (!jpHatches)
+        {
+            spots[(int)targets[0]] = State.NorthNeurolink;
+            if (targets.Count > 1) spots[(int)targets[1]] = State.WestNeurolink;
+            return spots;
+        }
+        foreach (var (role, neurolink) in JpHatchNeurolinks(targets))
+            spots[(int)role] = neurolink;
         return spots;
+    }
+
+    // [1] D1, [2] D3, D2 the free one. A hatch on H3 takes whichever of those is still free.
+    private static Dictionary<PartyRole, Vector2> JpHatchNeurolinks(IReadOnlyList<PartyRole> targets)
+    {
+        var claimed = new Dictionary<PartyRole, Vector2>();
+        var free = new List<Vector2> { State.NorthNeurolink };
+        if (targets.Count > 1) free.Add(State.WestNeurolink);
+        if (targets.Count == 1)
+        {
+            claimed[targets[0]] = State.NorthNeurolink;
+            return claimed;
+        }
+        if (targets.Contains(UcobJp.D1)) { claimed[UcobJp.D1] = State.NorthNeurolink; free.Remove(State.NorthNeurolink); }
+        if (targets.Contains(UcobJp.D3) && free.Contains(State.WestNeurolink)) { claimed[UcobJp.D3] = State.WestNeurolink; free.Remove(State.WestNeurolink); }
+        foreach (var role in targets)
+        {
+            if (claimed.ContainsKey(role) || free.Count == 0) continue;
+            claimed[role] = free[0];
+            free.RemoveAt(0);
+        }
+        return claimed;
     }
 
     private Vector2?[] HatchTargetsWaitBesideTheirNeurolinks(int set)
     {
         var spots = new Vector2?[8];
-        var targets = state.HatchTargets[set];
-        spots[(int)targets[0]] = FarSideOfNeurolink(State.NorthNeurolink, East.Boss);
-        if (targets.Count > 1) spots[(int)targets[1]] = FarSideOfNeurolink(State.WestNeurolink, East.Boss);
+        foreach (var (role, neurolink) in jpHatches ? JpHatchNeurolinks(state.HatchTargets[set]) : DefaultHatchNeurolinks(set))
+            spots[(int)role] = FarSideOfNeurolink(neurolink, East.Boss);
         return spots;
+    }
+
+    private Dictionary<PartyRole, Vector2> DefaultHatchNeurolinks(int set)
+    {
+        var targets = state.HatchTargets[set];
+        var claimed = new Dictionary<PartyRole, Vector2> { [targets[0]] = State.NorthNeurolink };
+        if (targets.Count > 1) claimed[targets[1]] = State.WestNeurolink;
+        return claimed;
     }
 
     private static Vector2 FarSideOfNeurolink(Vector2 neurolink, Vector2 boss)

@@ -31,6 +31,14 @@ public class UcobMarkersTests
     }
 
     [Test]
+    public void JpMirrorsNeurolinksLikeElementalAndPutsAOnNorth()
+    {
+        var placed = UcobMarkers.Jp.Place(Marker(AetherWaymarks, WaymarkSlot.One));
+        Assert.That(Vector2.Distance(placed, Marker(JpWaymarks, WaymarkSlot.One)), Is.LessThan(1.2f));
+        Assert.That(Marker(JpWaymarks, WaymarkSlot.A), Is.EqualTo(new Vector2(0f, -20f)));
+    }
+
+    [Test]
     public void ElementalTurnsANorthFacingTowardMarkerOne()
     {
         var face = UcobMarkers.Elemental.Face(System.MathF.PI);

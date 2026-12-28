@@ -16,6 +16,7 @@ public class UcobP3GrandOctetAi(bool tankLimitBreak) : IScenarioAi<UcobP3GrandOc
     public virtual string Name => tankLimitBreak
         ? "Run the rim from opposite Bahamut, tank LB3 for the stacks"
         : "Run the rim from opposite Bahamut, no LB3: stack clockwise of Twintania";
+    public virtual string? Group => "NA";
 
     private const float RimRadius = 19f;
     private const float RunStarts = 23.4f;

@@ -14,6 +14,7 @@ namespace AsuMech.Scenarios.Ucob.P5GoldenBahamut;
 public class UcobP5GoldenBahamutAi : IScenarioAi<State>
 {
     public virtual string Name => "Center stacks, uptime exaflare dodge";
+    public virtual string? Group => "NA";
 
     public static readonly Vector2 CenterOfTheBoss = Vector2.Zero;
     public static readonly Vector2 AkhMornTankSpotWhereHeFaces = new(0f, -3f);

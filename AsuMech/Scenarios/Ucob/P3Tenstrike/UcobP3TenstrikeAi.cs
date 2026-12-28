@@ -15,6 +15,7 @@ namespace AsuMech.Scenarios.Ucob.P3Tenstrike;
 public class UcobP3TenstrikeAi : IScenarioAi<UcobP3TenstrikeState>
 {
     public virtual string Name => "Hatches walk back from 1/2/3, cut in from the side; Earth Shakers away from 1";
+    public virtual string? Group => "NA";
 
     private const float HomeRadius = 12f;
     private const float WallRadius = 17.5f;

@@ -28,7 +28,7 @@ public sealed class UcobP2NaelScenario : ISectionedScenario, IMultiplayerReplaya
     // The strat reads who still holds Doom, and for how long.
     public bool MirrorsHostStatuses => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP2NaelAi(), new UcobP2NaelTuuflessAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new UcobP2NaelAi(), new UcobP2NaelTuuflessAi(), new UcobP2NaelJpAi()];
 
     private readonly UcobP2NaelSettingsWindow settingsWindow = new();
     public void DrawSettings() => settingsWindow.Draw();

@@ -11,6 +11,7 @@ namespace AsuMech.Scenarios.Ucob.P3Tenstrike;
 public sealed class UcobP3TenstrikeTuuflessAi : UcobP3TenstrikeAi, IUcobStrat
 {
     public override string Name => "Tuufless (Elemental)";
+    public override string? Group => "Elemental";
     public UcobMarkers Markers => UcobMarkers.Elemental;
 
     private static readonly PartyRole[] LineupWestToEast = [PhysRangedDps, RegenHealer, MeleeDpsA, MainTank, OffTank, MeleeDpsB, ShieldHealer, CasterDps];

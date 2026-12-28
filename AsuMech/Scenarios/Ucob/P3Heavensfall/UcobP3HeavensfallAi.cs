@@ -17,6 +17,7 @@ namespace AsuMech.Scenarios.Ucob.P3Heavensfall;
 public class UcobP3HeavensfallAi : IScenarioAi<UcobP3HeavensfallState>
 {
     public virtual string Name => "R1 tower under Nael, R towers clockwise, L towers counter-clockwise";
+    public virtual string? Group => "NA";
 
     private static readonly PartyRole[] RightTowersInOrder = [OffTank, ShieldHealer, MeleeDpsB, CasterDps];
     private static readonly PartyRole[] LeftTowersInOrder = [MainTank, RegenHealer, MeleeDpsA, PhysRangedDps];
